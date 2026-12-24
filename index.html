@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maternal Health Risk Checker</title>
+<style>
+:root{--line:#ffffff17;--teal:#2DD4BF;--muted:#9FB0C7}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:grid;grid-template-columns:250px 1fr;font-family:Inter,system-ui,sans-serif;line-height:1.5;color:#EEF4FB;background:radial-gradient(900px 500px at 90% 0,#0d948840,transparent),radial-gradient(700px 500px at 20% 100%,#6366f133,transparent),#0A1020 fixed}
+aside{background:#0F182Bcc;border-right:1px solid var(--line);padding:28px 18px}
+aside h1{margin:0;font-size:21px;background:linear-gradient(90deg,#5EEAD4,#A5B4FC);-webkit-background-clip:text;background-clip:text;color:transparent}
+aside p,.note{color:var(--muted);font-size:13px}
+nav{display:flex;flex-direction:column;gap:8px;margin-top:24px}
+main{width:100%;max-width:860px;margin:auto;padding:32px 20px}
+.title{margin:0 0 18px;font-size:28px;animation:up .5s ease}
+button{border:1px solid transparent;border-radius:12px;padding:13px 18px;font-size:15px;font-weight:600;background:transparent;color:#CBD5E1;cursor:pointer;text-align:left;transition:.25s}
+button:hover{background:#ffffff0f;transform:translateY(-2px)}
+button.on{color:#04201D;background:linear-gradient(90deg,#2DD4BF,#5EEAD4);box-shadow:0 8px 22px #2dd4bf33}
+button:disabled{opacity:.6;cursor:wait}
+section{background:#ffffff0a;border:1px solid var(--line);border-radius:20px;padding:26px;box-shadow:0 20px 50px #0005;animation:up .5s ease}
+form{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px}
+label{display:flex;flex-direction:column;justify-content:flex-end;font-size:14px;color:var(--muted);animation:up .5s ease backwards}
+label:nth-child(2){animation-delay:.06s}label:nth-child(3){animation-delay:.12s}label:nth-child(4){animation-delay:.18s}label:nth-child(5){animation-delay:.24s}label:nth-child(6){animation-delay:.3s}
+input{width:100%;margin-top:7px;padding:14px;font-size:17px;color:#fff;background:#08101F;border:1px solid #2B3A55;border-radius:12px;transition:.25s}
+input:focus{outline:0;border-color:var(--teal);box-shadow:0 0 0 4px #2dd4bf2e}
+button:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+.actions{grid-column:1/-1;display:flex;gap:12px}
+.actions button{text-align:center}
+.actions .on{flex:1}
+.actions [type=reset]{border-color:#2B3A55}
+#out{margin-top:18px;border-radius:16px;padding:0 20px}
+#out:not(:empty){padding-block:6px 14px;border:1px solid var(--line);animation:pop .45s ease}
+.bar{height:9px;margin:4px 0 10px;background:#0006;border-radius:9px;overflow:hidden}
+.bar i{display:block;height:100%;border-radius:9px;background:linear-gradient(90deg,#fff9,#fff);animation:grow .9s ease}
+table{width:100%;border-collapse:collapse}td,th{border:1px solid var(--line);padding:11px;text-align:center}th{color:#5EEAD4}
+.note{text-align:center}
+@keyframes up{from{opacity:0;transform:translateY(14px)}}
+@keyframes pop{from{opacity:0;transform:scale(.96)}}
+@keyframes grow{from{width:0}}
+@media (max-width:720px){body{grid-template-columns:1fr}aside{padding:16px}nav{flex-direction:row;flex-wrap:wrap}section{padding:18px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+/* calm professional look */
+body{background:#F4F6F8;color:#1F2933}
+aside{background:#16324A;color:#fff;border:0}
+aside h1{background:none;color:#fff}
+aside p{color:#C5D3DF}
+.title{font-size:22px}
+button{color:#3E4C59;border-radius:8px}
+nav button{color:#D9E2EC}
+button:hover{transform:none;background:#8893a022}
+button.on,button.on:hover{background:#0F766E;color:#fff;box-shadow:none}
+section{background:#fff;border:1px solid #D9E2EC;border-radius:10px;box-shadow:0 1px 3px #0001}
+label{color:#52606D;animation:none}
+input{background:#fff;color:#1F2933;border-color:#BCCCDC;border-radius:8px}
+input:focus{border-color:#0F766E;box-shadow:0 0 0 3px #0f766e26}
+.actions [type=reset]{border-color:#BCCCDC}
+#out{color:#fff;border-radius:8px}
+.bar i{background:#fff}
+th{color:#16324A;background:#F0F4F8}
+td,th{border-color:#D9E2EC}
+.note{color:#627D98}
+</style>
+</head>
+<body>
+<aside><h1>Maternal Health Risk</h1><p>Early screening dashboard</p>
+<nav>
+<button class="on" data-tab="check">Check Risk</button>
+<button data-tab="res">Model Results</button>
+<button data-tab="about">About</button>
+</nav>
+</aside>
+<main>
+<h2 class="title">Check maternal health risk</h2>
+
+
+<section id="check">
+<form id="f">
+<label>Age (years)<input name="Age" type="number" min="10" max="70" required></label>
+<label>Upper BP (systolic)<input name="SystolicBP" type="number" min="70" max="200" required></label>
+<label>Lower BP (diastolic)<input name="DiastolicBP" type="number" min="40" max="130" required></label>
+<label>Blood sugar (mg/dL, as on a sugar meter)<input name="BS" type="number" min="60" max="450" required></label>
+<label>Body temperature (°F)<input name="BodyTemp" type="number" step="0.1" min="95" max="106" required></label>
+<label>Heart rate (bpm)<input name="HeartRate" type="number" min="40" max="140" required></label>
+<div class="actions"><button class="on">Check Risk</button><button type="reset">Reset</button></div>
+</form>
+<div id="out" aria-live="polite"></div>
+</section>
+
+<section id="res" hidden></section>
+
+<section id="about" hidden>
+<p>A scikit-learn Pipeline, tuned with cross-validated grid search and tested on held-out data.</p>
+<p><b>Data split:</b> 451 cleaned rows: 360 for training with 5-fold cross-validation, 91 for testing.</p>
+<p><b>Limitations:</b> small dataset from Bangladesh. Weak on mid risk and can miss high-risk cases. Not clinically tested.</p>
+<p>Data: Ahmed, M. (2020). Maternal Health Risk. UCI Machine Learning Repository, CC BY 4.0. https://doi.org/10.24432/C5DP5D</p>
+</section>
+<p class="note">Screening aid only. It does not replace a doctor.</p>
+</main>
+<script>
+const $ = s => document.querySelector(s);
+document.querySelectorAll("nav button").forEach(b => b.onclick = () => {
+  document.querySelectorAll("nav button").forEach(x => x.classList.toggle("on", x === b));
+  document.querySelectorAll("section").forEach(s => s.hidden = s.id !== b.dataset.tab);
+});
+$("#f").onsubmit = async e => {
+  e.preventDefault();
+  const out = $("#out");
+  const btn = e.target.querySelector(".on");
+  btn.disabled = true;
+  out.style.background = "";
+  out.textContent = "Checking...";
+  try {
+    const r = await fetch("/predict", {method: "POST", headers: {"Content-Type": "application/json"},
+      body: JSON.stringify((d => ({...d, BS: d.BS / 18}))(Object.fromEntries(new FormData(e.target))))});
+    if (!r.ok) throw new Error();
+    const d = await r.json();
+    out.style.background = {"low risk": "#14532D", "mid risk": "#78350F", "high risk": "#7F1D1D"}[d.risk];
+    out.innerHTML = "<h2>" + d.risk.toUpperCase() + "</h2>" +
+      Object.entries(d.chances).map(([k, v]) => k + ": " + v + '%<div class="bar"><i style="width:' + v + '%"></i></div>').join("");
+  } catch {
+    out.textContent = "Could not check. Please try again.";
+  } finally {
+    btn.disabled = false;
+  }
+};
+$("#f").onreset = () => {
+  $("#out").textContent = "";
+  $("#out").style.background = "";
+};
+fetch("/results").then(r => r.json()).then(d => {
+  $("#res").innerHTML = "<p>Test accuracy: <b>" + Math.round(d.accuracy * 100) + "%</b><br>High-risk recall: <b>" +
+    Math.round(d.high_risk_recall * 100) + "%</b></p><p>Confusion matrix (rows = actual, columns = predicted)</p><table><tr><th></th>" +
+    d.labels.map(l => "<th>" + l + "</th>").join("") + "</tr>" +
+    d.confusion_matrix.map((row, i) => "<tr><th>" + d.labels[i] + "</th>" + row.map(n => "<td>" + n + "</td>").join("") + "</tr>").join("") + "</table>";
+});
+</script>
+</body>
+</html>

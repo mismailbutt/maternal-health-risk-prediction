@@ -1,0 +1,26 @@
+{
+  "accuracy": 0.703,
+  "high_risk_recall": 0.696,
+  "labels": [
+    "low risk",
+    "mid risk",
+    "high risk"
+  ],
+  "confusion_matrix": [
+    [
+      44,
+      1,
+      2
+    ],
+    [
+      15,
+      4,
+      2
+    ],
+    [
+      5,
+      2,
+      16
+    ]
+  ]
+}
